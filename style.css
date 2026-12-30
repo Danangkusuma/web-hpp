@@ -1629,3 +1629,161 @@ select:focus {
     padding: 4px 6px !important;
   }
 }
+/* === CONTACT ICON BUTTONS === */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.btn-icon svg {
+  flex-shrink: 0;
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+/* === CSV IMPORT & FORMAT INFO === */
+.csv-import-group {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 6px;
+}
+.csv-info-btn {
+  padding: 0 10px;
+  min-width: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  touch-action: manipulation;
+}
+.csv-info-btn:hover,
+.csv-info-btn[aria-expanded="true"] {
+  color: var(--accent, #0f766e);
+  border-color: var(--accent, #0f766e);
+}
+.csv-format-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-alt, rgba(127, 127, 127, 0.06));
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.csv-format-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  color: var(--accent, #0f766e);
+}
+.csv-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.csv-close-btn:hover {
+  color: var(--text);
+}
+.csv-format-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+@media (max-width: 640px) {
+  .recipe-toolbar .csv-import-group {
+    display: flex;
+    width: 100%;
+  }
+  .recipe-toolbar .csv-import-group .file-label {
+    flex: 1 1 auto;
+  }
+  .recipe-toolbar .csv-info-btn {
+    flex: 0 0 40px;
+    width: 40px;
+    padding: 0;
+  }
+}
+/* === CSV FORMAT MODAL ALERT === */
+.csv-info-btn {
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.csv-info-btn svg {
+  pointer-events: none;
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(10, 14, 18, 0.56);
+  backdrop-filter: blur(2px);
+}
+.modal-backdrop[hidden] {
+  display: none !important;
+}
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #111827);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 8px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--accent, #0f766e);
+}
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+.modal-foot .btn {
+  min-width: 104px;
+  justify-content: center;
+}
+@media (max-width: 480px) {
+  .modal-card {
+    padding: 16px;
+  }
+  .modal-foot .btn {
+    width: 100%;
+  }
+}
+/* === MOBILE FINAL POLISH === */
+@media (max-width: 640px) {
+  .recipe-toolbar .btn-group #undoSnapshotBtn {
+    grid-column: 1 / -1;
+  }
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+}

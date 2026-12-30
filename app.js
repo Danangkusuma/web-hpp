@@ -702,3 +702,139 @@ function attachMobileMenu() {
   });
 }
 attachMobileMenu();
+
+/* === CSV IMPORT HANDLER === */
+function parseCsvLine(line, delimiter) {
+  const cells = [];
+  let cur = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === "\"") {
+      if (inQuotes && line[i + 1] === "\"") {
+        cur += "\"";
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === delimiter && !inQuotes) {
+      cells.push(cur.trim());
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
+function importCsv(file) {
+  const nameLower = (file.name || "").toLowerCase();
+  if (!nameLower.endsWith(".csv") && file.type && !file.type.includes("csv")) {
+    setStatus("Harus file .csv");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const raw = String(reader.result || "").replace(/^\uFEFF/, "");
+    const lines = raw.split(/\r?\n/).map((l) => l.trim());
+    const nonEmpty = lines.filter((l) => l.length > 0);
+    if (nonEmpty.length === 0) {
+      setStatus("CSV kosong");
+      return;
+    }
+    const sample = nonEmpty.slice(0, 5).join(" ");
+    const delim = (sample.split(";").length > sample.split(",").length) ? ";" : ",";
+    const rows = nonEmpty.map((l) => parseCsvLine(l, delim));
+    const meta = {};
+    let itemStart = -1;
+    for (let i = 0; i < rows.length; i++) {
+      const c0 = (rows[i][0] || "").toLowerCase();
+      if (c0 === "bahan" || c0 === "nama bahan") {
+        itemStart = i + 1;
+        break;
+      }
+    }
+    const parseNum = (v) => {
+      const s = String(v || "").replace(/[^0-9.,-]/g, "").replace(/,/g, ".");
+      const n = Number(s);
+      return Number.isFinite(n) ? n : 0;
+    };
+    if (itemStart > 0) {
+      for (let i = 0; i < itemStart - 1; i++) {
+        const k = (rows[i][0] || "").toLowerCase();
+        const v = rows[i][1];
+        if (k === "produk" && v) meta.productName = v.slice(0, LIMITS.nameMaxLen);
+        if (k === "porsi per batch") meta.batchYield = clampNum(parseNum(v), 1, LIMITS.batchYieldMax);
+        if (k === "harga jual") meta.sellingPrice = clampNum(parseNum(v), 0, LIMITS.moneyMax);
+        if (k === "susut (%)") meta.wastePct = clampNum(parseNum(v), 0, LIMITS.wasteMax);
+      }
+    } else {
+      itemStart = 0;
+    }
+    const items = [];
+    for (let i = itemStart; i < rows.length; i++) {
+      const row = rows[i];
+      if (row.length < 3 || !row[0]) continue;
+      items.push({
+        name: row[0].slice(0, LIMITS.nameMaxLen),
+        qty: clampNum(parseNum(row[1]), 0, LIMITS.qtyMax),
+        unitPrice: clampNum(parseNum(row[2]), 0, LIMITS.moneyMax)
+      });
+    }
+    if (items.length === 0) {
+      setStatus("Format CSV tidak sesuai");
+      return;
+    }
+    captureSnapshot();
+    const r = getActiveRecipe();
+    Object.assign(r, meta);
+    r.items = items;
+    saveStore();
+    renderRecipeSelect();
+    syncInputs();
+    renderIngredients();
+    calculate();
+    setStatus("CSV diimpor (" + items.length + " bahan)");
+  };
+  reader.onerror = () => setStatus("Gagal baca CSV");
+  reader.readAsText(file, "UTF-8");
+}
+
+on("importCsvInput", "change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (file) importCsv(file);
+  e.target.value = "";
+});
+
+(function attachCsvInfoModal() {
+  function setOpen(open) {
+    const modal = el("csvFormatModal");
+    const btn = el("csvFormatInfoBtn");
+    if (!modal) return;
+    modal.hidden = !open;
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  document.addEventListener("click", (e) => {
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+    if (target.closest("#csvFormatInfoBtn")) {
+      e.preventDefault();
+      const modal = el("csvFormatModal");
+      if (modal) setOpen(modal.hidden);
+      return;
+    }
+    if (target.closest("#csvFormatCloseBtn") || target.closest("#csvModalOkBtn")) {
+      setOpen(false);
+      return;
+    }
+    if (target.id === "csvFormatModal") {
+      setOpen(false);
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    const modal = el("csvFormatModal");
+    if (e.key === "Escape" && modal && !modal.hidden) setOpen(false);
+  });
+})();
