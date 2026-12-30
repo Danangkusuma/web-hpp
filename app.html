@@ -1,322 +1,388 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="light">
 <head>
-  <title>App — HPP &amp; Margin UMKM</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Dashboard ringkasan, kalkulator HPP, perbandingan kanal, bundling, dan BEP UMKM." />
+  <title>Kalkulator HPP &amp; Margin</title>
+  <meta name="description" content="Workspace kalkulator HPP, konversi satuan bahan, perbandingan menu, kanal jual, bundling, dan BEP." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2314171a%27/%3E%3Crect x=%277%27 y=%279%27 width=%2718%27 height=%273%27 rx=%271%27 fill=%27%2334d399%27/%3E%3Crect x=%277%27 y=%2715%27 width=%2711%27 height=%272.5%27 rx=%271%27 fill=%27%23e5e7eb%27/%3E%3Crect x=%277%27 y=%2720.5%27 width=%2718%27 height=%272.5%27 rx=%271%27 fill=%27%23e5e7eb%27/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("hpp_theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    } catch (e) {}
+  })();
+</script>
   <link rel="stylesheet" href="style.css" />
-  <script>(function(){try{var t=localStorage.getItem('hpp_umkm_theme_v1');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 </head>
 <body data-page="workspace">
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">HPP &amp; Margin UMKM</a>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>HPP &amp; Margin</span>
+      </a>
       <nav class="nav-inline" aria-label="Navigasi workspace">
         <a class="nav-link nav-home" href="index.html">Beranda</a>
         <a class="nav-link nav-app active" href="app.html">App</a>
         <span class="workspace-badge mono" aria-hidden="true"><span class="badge-dot"></span>Lokal</span>
       </nav>
-      <button id="themeToggle" type="button" class="btn btn-outline theme-btn" aria-label="Ganti tema" title="Ganti tema">
-        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti tema gelap atau terang" title="Ganti tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="panel">
+  <main class="container app-main">
+    <section class="panel recipe-panel no-print">
       <div class="panel-head">
-        <div>
-          <h2>Dashboard Ringkasan</h2>
-          <p class="subtitle" id="dashProductName">Es Kopi Susu 250ml</p>
-        </div>
-        <div class="btn-group">
-          <span id="statusText" class="status-inline mono" aria-live="polite"></span>
-          <button type="button" id="printBtn" class="btn btn-outline">Cetak</button>
-          <button type="button" id="copySummaryBtn" class="btn btn-outline">Salin Ringkasan</button>
-        </div>
+        <h2>Resep Aktif</h2>
+        <span id="statusText" class="status-text mono" role="status" aria-live="polite">Tersimpan</span>
       </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-label">HPP Total / Porsi</span>
-          <strong id="dashHppTotal" class="stat-value mono">Rp 0</strong>
-          <small class="stat-note" id="dashYieldNote">10 porsi / batch</small>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Harga Jual / Porsi</span>
-          <strong id="dashSellingPrice" class="stat-value mono">Rp 0</strong>
-          <small class="stat-note" id="dashItemCount">0 item bahan</small>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Margin Kotor</span>
-          <strong id="dashGrossMargin" class="stat-value mono">0.0%</strong>
-          <small class="stat-note">Sebelum operasional &amp; fee</small>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Margin Bersih</span>
-          <strong id="dashNetMargin" class="stat-value mono">0.0%</strong>
-          <small class="stat-note" id="dashBep">BEP: tidak diatur</small>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel no-print">
-      <div class="panel-head">
-        <h2>Resep &amp; Backup</h2>
-        <div class="btn-group">
-          <button id="newRecipeBtn" type="button" class="btn btn-primary">+ Resep</button>
-          <button id="dupRecipeBtn" type="button" class="btn btn-outline">Duplikat</button>
-          <button id="delRecipeBtn" type="button" class="btn btn-danger">Hapus</button>
-        </div>
-      </div>
-      <div class="recipe-toolbar">
-        <label class="field">
-          <span>Resep Aktif</span>
+      <div class="recipe-bar">
+        <div class="field recipe-select-wrap">
+          <label for="recipeSelect" class="sr-only">Pilih Resep</label>
           <select id="recipeSelect"></select>
-        </label>
-        <div class="btn-group align-end">
-          <button id="undoSnapshotBtn" type="button" class="btn btn-outline" disabled>Undo Snapshot</button>
-          <button id="exportCsvBtn" type="button" class="btn btn-outline">CSV</button>
-          <div class="csv-import-group">
-            <label class="btn btn-outline file-label">
-              Import CSV
-              <input id="importCsvInput" type="file" accept=".csv,text/csv" hidden />
-            </label>
-            <button id="csvFormatInfoBtn" type="button" class="btn btn-outline csv-info-btn" aria-label="Lihat format CSV" aria-expanded="false" aria-controls="csvFormatModal" title="Format & aturan file CSV">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"></circle>
-                <line x1="12" y1="8" x2="12" y2="12.5"></line>
-                <circle cx="12" cy="16" r="0.6" fill="currentColor"></circle>
-              </svg>
-            </button>
+        </div>
+        <div class="recipe-primary-btns">
+          <button id="addRecipeBtn" type="button" class="btn btn-primary">+ Resep</button>
+          <button id="duplicateRecipeBtn" type="button" class="btn btn-outline">Duplikat</button>
+          <button id="deleteRecipeBtn" type="button" class="btn btn-outline btn-danger-ghost">Hapus</button>
+        </div>
+      </div>
+
+      <details class="data-drawer">
+        <summary class="data-summary">
+          <span>Kelola Data, Contoh &amp; Ekspor</span>
+          <span class="muted summary-hint">CSV, JSON, WA, Cetak, Batal 1&times;</span>
+        </summary>
+        <div class="data-drawer-body">
+          <div class="preset-row">
+            <span class="field-label">Muat contoh:</span>
+            <div class="chip-group">
+              <button type="button" class="btn btn-outline btn-sm" data-preset="kopi">Es Kopi Susu</button>
+              <button type="button" class="btn btn-outline btn-sm" data-preset="nasi">Nasi Box</button>
+              <button type="button" class="btn btn-outline btn-sm" data-preset="online">Produk Online</button>
+            </div>
           </div>
-          <button id="exportJsonBtn" type="button" class="btn btn-outline">Backup JSON</button>
-          <label class="btn btn-outline file-label">
-            Import JSON
-            <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
-          </label>
+          <div class="data-actions-grid">
+            <button id="undoSnapshotBtn" type="button" class="btn btn-outline" disabled>Batalkan 1&times;</button>
+            <button id="exportCsvBtn" type="button" class="btn btn-outline">Ekspor CSV</button>
+            <div class="csv-import-group">
+              <label class="btn btn-outline file-label">
+                Import CSV
+                <input id="importCsvInput" type="file" accept=".csv,text/csv" hidden />
+              </label>
+              <button id="csvFormatInfoBtn" type="button" class="btn btn-outline csv-info-btn" aria-label="Lihat format CSV" aria-expanded="false" aria-controls="csvFormatModal" title="Format file CSV">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12.5"></line>
+                  <circle cx="12" cy="16" r="0.6" fill="currentColor"></circle>
+                </svg>
+              </button>
+            </div>
+            <button id="exportJsonBtn" type="button" class="btn btn-outline">Simpan JSON</button>
+            <label class="btn btn-outline file-label">
+              Buka JSON
+              <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
+            </label>
+            <button id="resetBtn" type="button" class="btn btn-outline btn-danger-ghost">Reset Data</button>
+          </div>
         </div>
-      </div>
+      </details>
     </section>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Produk &amp; Harga</h2>
-        <div class="btn-group no-print">
-          <button id="round500Btn" type="button" class="btn btn-outline">Bulatkan 500</button>
-          <button id="round1000Btn" type="button" class="btn btn-outline">Bulatkan 1.000</button>
-        </div>
-      </div>
-      <div class="grid-3">
-        <label class="field">
-          <span>Nama Produk</span>
-          <input id="productName" type="text" maxlength="80" placeholder="Contoh: Es Kopi Susu 250ml" />
-        </label>
-        <label class="field">
-          <span>Porsi / Batch</span>
-          <input id="batchYield" type="number" min="1" max="100000" step="1" inputmode="numeric" value="10" />
-        </label>
-        <label class="field">
-          <span>Harga Jual / Porsi (Rp)</span>
-          <input id="sellingPrice" type="number" min="0" max="999999999999" step="100" inputmode="numeric" value="15000" />
-        </label>
-      </div>
-    </section>
+    <div class="workspace-grid">
+      <div class="workspace-left">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Produk &amp; Harga</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="productName">Nama Produk</label>
+              <input id="productName" type="text" maxlength="60" placeholder="Misal: Es Kopi Susu 250ml" />
+            </div>
+            <div class="field">
+              <label for="batchYield">Porsi per Batch</label>
+              <input id="batchYield" type="number" min="1" step="1" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="sellingPrice">Harga Jual (Rp)</label>
+              <input id="sellingPrice" type="text" data-money="1" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="wastePct">Susut Bahan (%)</label>
+              <input id="wastePct" type="number" min="0" max="95" step="0.5" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label for="targetMarginPct">Target Margin Bersih (%)</label>
+              <input id="targetMarginPct" type="number" min="0" max="90" step="1" inputmode="decimal" />
+            </div>
+            <div class="field span-2">
+              <label for="fixedMonthlyCost">Biaya Operasional Tetap / Bulan (Rp)</label>
+              <input id="fixedMonthlyCost" type="text" data-money="1" inputmode="numeric" placeholder="Sewa, listrik, gaji, kuota" />
+            </div>
+          </div>
+          <div class="quick-round no-print">
+            <span class="muted">Bulatkan harga jual:</span>
+            <button id="round500Btn" type="button" class="btn btn-outline btn-sm">Ke Rp500</button>
+            <button id="round1000Btn" type="button" class="btn btn-outline btn-sm">Ke Rp1.000</button>
+            <button id="useRecommendedBtn" type="button" class="btn btn-outline btn-sm">Pakai Harga Target</button>
+          </div>
+        </section>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Bahan &amp; Kemasan</h2>
-        <button id="addItemBtn" type="button" class="btn btn-primary no-print">+ Bahan</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Nama Bahan</th>
-              <th>Jumlah</th>
-              <th>Harga / Satuan (Rp)</th>
-              <th class="num">Subtotal (Rp)</th>
-              <th class="actions no-print"></th>
-            </tr>
-          </thead>
-          <tbody id="ingredientBody"></tbody>
-        </table>
-      </div>
-    </section>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Bahan &amp; Kemasan</h2>
+            <button id="addItemBtn" type="button" class="btn btn-primary btn-sm no-print">+ Tambah Baris</button>
+          </div>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Operasional, Fee &amp; Target</h2>
-      </div>
-      <div class="grid-3">
-        <label class="field">
-          <span>Operasional / Batch (Rp)</span>
-          <input id="overheadBatch" type="number" min="0" max="999999999999" step="500" inputmode="numeric" value="15000" />
-        </label>
-        <label class="field">
-          <span>Fee Platform / QRIS (%)</span>
-          <input id="platformFeePct" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="0.7" />
-        </label>
-        <label class="field">
-          <span>Fee Tetap / Porsi (Rp)</span>
-          <input id="platformFeeFlat" type="number" min="0" max="999999999999" step="100" inputmode="numeric" value="0" />
-        </label>
-      </div>
-      <div class="grid-3 mt-12">
-        <label class="field">
-          <span>Susut Bahan (%)</span>
-          <input id="wastePct" type="number" min="0" max="90" step="0.5" inputmode="decimal" value="0" />
-        </label>
-        <label class="field">
-          <span>Target Margin Bersih (%)</span>
-          <input id="targetMarginPct" type="number" min="0" max="90" step="1" inputmode="decimal" value="30" />
-        </label>
-        <label class="field">
-          <span>Biaya Tetap / Bulan (Rp)</span>
-          <input id="fixedMonthlyCost" type="number" min="0" max="999999999999" step="10000" inputmode="numeric" value="0" />
-        </label>
-      </div>
-    </section>
+          <details class="converter-drawer no-print">
+            <summary class="converter-summary">Hitung konversi satuan beli (kg / liter &rarr; gram / ml)</summary>
+            <div class="converter-body">
+              <div class="form-grid converter-grid">
+                <div class="field span-2">
+                  <label for="convName">Nama Bahan</label>
+                  <input id="convName" type="text" maxlength="60" placeholder="Misal: Gula Aren" />
+                </div>
+                <div class="field">
+                  <label for="convBuyPrice">Harga Beli (Rp)</label>
+                  <input id="convBuyPrice" type="text" data-money="1" inputmode="numeric" placeholder="17000" />
+                </div>
+                <div class="field">
+                  <label for="convPackSize">Isi Kemasan</label>
+                  <input id="convPackSize" type="number" min="0.01" step="any" inputmode="decimal" placeholder="1000" />
+                </div>
+                <div class="field">
+                  <label for="convUseQty">Pakai per Batch</label>
+                  <input id="convUseQty" type="number" min="0.01" step="any" inputmode="decimal" placeholder="25" />
+                </div>
+                <div class="field">
+                  <label for="convUnit">Satuan</label>
+                  <select id="convUnit">
+                    <option value="gram">gram</option>
+                    <option value="ml">ml</option>
+                    <option value="pcs">pcs</option>
+                    <option value="lembar">lembar</option>
+                  </select>
+                </div>
+              </div>
+              <div class="converter-foot">
+                <span id="convResult" class="mono muted">Hasil: Rp0</span>
+                <button id="convAddBtn" type="button" class="btn btn-outline btn-sm">+ Masukkan ke Bahan</button>
+              </div>
+            </div>
+          </details>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Perbandingan Kanal Jual</h2>
-      </div>
-      <div class="grid-3">
-        <label class="field">
-          <span>Fee Marketplace (%)</span>
-          <input id="mpFeePct" type="number" min="0" max="95" step="0.5" inputmode="decimal" value="20" />
-        </label>
-        <label class="field">
-          <span>Biaya Tetap Marketplace / Porsi (Rp)</span>
-          <input id="mpFeeFlat" type="number" min="0" max="999999999999" step="500" inputmode="numeric" value="1500" />
-        </label>
-        <div class="field">
-          <span>Selisih Laba Bersih (Kanal Aktif vs MP)</span>
-          <strong id="outChannelDiff" class="mono stat-value">Rp 0</strong>
-        </div>
-      </div>
-      <div class="summary-table mt-12">
-        <div class="summary-row">
-          <span>Kanal Aktif (Saat Ini)</span>
-          <span id="outCurrentChannel" class="mono">Rp 0 (0.0%)</span>
-        </div>
-        <div class="summary-row">
-          <span>Simulasi Marketplace</span>
-          <span id="outMpChannel" class="mono">Rp 0 (0.0%)</span>
-        </div>
-      </div>
-    </section>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Bahan</th>
+                  <th class="num">Jumlah</th>
+                  <th class="num">Harga Satuan</th>
+                  <th class="num">Subtotal</th>
+                  <th class="no-print action-col"></th>
+                </tr>
+              </thead>
+              <tbody id="ingredientsBody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" class="muted">Total bahan sebelum susut</td>
+                  <td id="rawBatchTotal" class="num mono">Rp0</td>
+                  <td class="no-print"></td>
+                </tr>
+                <tr>
+                  <td colspan="3" class="muted">Total bahan + susut</td>
+                  <td id="effectiveBatchTotal" class="num mono">Rp0</td>
+                  <td class="no-print"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="mobile-scroll-hint no-print">Geser tabel ke samping jika kolom terpotong di layar kecil.</p>
+        </section>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Simulasi Paket / Bundling</h2>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Kanal Jual &amp; Bundling</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="qrisFeePct">Fee QRIS / Langsung (%)</label>
+              <input id="qrisFeePct" type="number" min="0" max="50" step="0.1" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label for="mpFeePct">Fee Marketplace (%)</label>
+              <input id="mpFeePct" type="number" min="0" max="80" step="0.5" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label for="mpExtraCost">Biaya Packing / Order (Rp)</label>
+              <input id="mpExtraCost" type="text" data-money="1" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="bundleQty">Isi Paket Bundling (porsi)</label>
+              <input id="bundleQty" type="number" min="1" max="50" step="1" inputmode="numeric" />
+            </div>
+            <div class="field span-2">
+              <label for="bundleDiscountPct">Diskon Paket Bundling (%)</label>
+              <input id="bundleDiscountPct" type="number" min="0" max="90" step="1" inputmode="decimal" />
+            </div>
+          </div>
+          <div class="channel-grid">
+            <div class="channel-box">
+              <span class="stat-label">Langsung / QRIS</span>
+              <strong id="qrisProfit" class="mono">Rp0</strong>
+              <span id="qrisMargin" class="muted mono">0%</span>
+            </div>
+            <div class="channel-box">
+              <span class="stat-label">Marketplace</span>
+              <strong id="mpProfit" class="mono">Rp0</strong>
+              <span id="mpMargin" class="muted mono">0%</span>
+            </div>
+            <div class="channel-box">
+              <span class="stat-label">Paket Bundling</span>
+              <strong id="bundlePrice" class="mono">Rp0</strong>
+              <span id="bundleProfit" class="muted mono">Laba Rp0</span>
+            </div>
+          </div>
+        </section>
       </div>
-      <div class="grid-3">
-        <label class="field">
-          <span>Isi Paket (Porsi)</span>
-          <input id="bundleQty" type="number" min="2" max="1000" step="1" inputmode="numeric" value="3" />
-        </label>
-        <label class="field">
-          <span>Diskon Paket (%)</span>
-          <input id="bundleDiscountPct" type="number" min="0" max="80" step="1" inputmode="decimal" value="10" />
-        </label>
-        <div class="field">
-          <span>Harga Paket &amp; Margin</span>
-          <strong id="outBundleSummary" class="mono stat-value">Rp 0 (0.0%)</strong>
-        </div>
-      </div>
-    </section>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Rincian Hitung</h2>
-        <div class="btn-group no-print">
-          <button id="copyCalcSummaryBtn" type="button" class="btn btn-outline">Salin</button>
-          <button id="resetBtn" type="button" class="btn btn-outline">Reset</button>
-        </div>
-      </div>
-      <div class="summary-table">
-        <div class="summary-row">
-          <span>HPP Bahan (+ Susut) / Porsi</span>
-          <span id="outHppBase" class="mono">Rp 0</span>
-        </div>
-        <div class="summary-row">
-          <span>Total HPP / Porsi</span>
-          <span id="outHppTotal" class="mono">Rp 0</span>
-        </div>
-        <div class="summary-row">
-          <span>Laba Kotor / Porsi</span>
-          <span id="outGross" class="mono">Rp 0 (0.0%)</span>
-        </div>
-        <div class="summary-row">
-          <span>Laba Bersih / Porsi</span>
-          <span id="outNet" class="mono">Rp 0 (0.0%)</span>
-        </div>
-        <div class="summary-row">
-          <span>Total Bahan / Batch</span>
-          <span id="outBatchMaterial" class="mono">Rp 0</span>
-        </div>
-        <div class="summary-row">
-          <span>Total Modal / Batch</span>
-          <span id="outBatchTotal" class="mono">Rp 0</span>
-        </div>
-        <div class="summary-row">
-          <span>Fee Platform / Porsi</span>
-          <span id="outFeePerUnit" class="mono">Rp 0</span>
-        </div>
-        <div class="summary-row">
-          <span id="outRecLabel">Harga Minimal (Target 30%)</span>
-          <span id="outRecPrice" class="mono">Rp 0</span>
-        </div>
-        <div class="summary-row">
-          <span>BEP Bulanan</span>
-          <span id="outBep" class="mono">Tidak diatur</span>
-        </div>
-      </div>
-    </section>
+      <aside class="workspace-right">
+        <section class="panel summary-panel">
+          <div class="panel-head">
+            <h2>Ringkasan</h2>
+            <span id="summaryProductBadge" class="muted mono">Produk</span>
+          </div>
+
+          <div id="warningBanner" class="warning-banner" hidden role="alert"></div>
+
+          <div class="kpi-hero">
+            <span class="stat-label">HPP per Porsi (termasuk susut)</span>
+            <strong id="hppPerUnit" class="kpi-big mono">Rp0</strong>
+          </div>
+
+          <dl class="summary-list">
+            <div class="summary-row">
+              <dt>Harga Jual</dt>
+              <dd id="sumSellingPrice" class="mono">Rp0</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Laba Kotor (sebelum fee)</dt>
+              <dd id="grossProfit" class="mono">Rp0 (0%)</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Laba Bersih (setelah QRIS)</dt>
+              <dd id="netProfit" class="mono positive">Rp0 (0%)</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Markup dari HPP</dt>
+              <dd id="markupPct" class="mono">0%</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Harga Min. Target Margin</dt>
+              <dd id="recommendedPrice" class="mono">Rp0</dd>
+            </div>
+            <div class="summary-row">
+              <dt>BEP Bulanan</dt>
+              <dd id="bepUnits" class="mono">0 porsi</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Omzet Minimal BEP</dt>
+              <dd id="bepRevenue" class="mono">Rp0</dd>
+            </div>
+          </dl>
+
+          <div class="summary-actions no-print">
+            <button id="copySummaryBtn" type="button" class="btn btn-primary">Salin Ringkasan</button>
+            <a id="waShareBtn" class="btn btn-outline btn-icon" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Kirim WA</a>
+            <button id="printBtn" type="button" class="btn btn-outline">Cetak</button>
+          </div>
+        </section>
+
+        <section class="panel compare-panel">
+          <div class="panel-head">
+            <h2>Perbandingan Semua Menu</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead>
+                <tr>
+                  <th>Menu</th>
+                  <th class="num">HPP</th>
+                  <th class="num">Jual</th>
+                  <th class="num">Margin</th>
+                </tr>
+              </thead>
+              <tbody id="compareBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel formula-panel">
+          <details>
+            <summary class="formula-summary">Catatan rumus singkat</summary>
+            <ul class="formula-list">
+              <li><strong>HPP / porsi:</strong> (Total bahan &times; (1 + susut%)) &divide; jumlah porsi.</li>
+              <li><strong>Margin bersih:</strong> (Harga bersih &minus; HPP) &divide; Harga jual &times; 100%.</li>
+              <li><strong>Markup:</strong> (Harga jual &minus; HPP) &divide; HPP &times; 100% (berbeda dengan margin).</li>
+              <li><strong>BEP bulanan:</strong> Biaya tetap bulanan &divide; laba bersih per porsi.</li>
+            </ul>
+          </details>
+        </section>
+      </aside>
+    </div>
   </main>
 
-  <footer class="site-footer no-print">
-    <div class="footer-inner">
-      <span class="mono">HPP &amp; Margin UMKM</span>
-      <div class="footer-links">
-        <a class="footer-link" href="index.html">Beranda</a>
-        <a class="footer-link" href="index.html#fitur">Fitur</a>
-        <a class="footer-link" href="index.html#faq">FAQ</a>
-        <a class="footer-link" href="index.html#kontak">Kontak</a>
-      </div>
-    </div>
-  </footer>
-
-<div id="csvFormatModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="csvModalTitle" hidden>
+  <div id="csvFormatModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="csvModalTitle" hidden>
     <div class="modal-card">
       <div class="modal-head">
-        <strong id="csvModalTitle" class="mono">Format Import CSV</strong>
+        <strong id="csvModalTitle" class="mono">Format File CSV</strong>
         <button id="csvFormatCloseBtn" type="button" class="csv-close-btn" aria-label="Tutup">&times;</button>
       </div>
       <ul class="csv-format-list">
         <li><strong>Jenis file:</strong> <code>.csv</code> (UTF-8), pemisah koma (<code>,</code>) atau titik koma (<code>;</code>).</li>
-        <li><strong>Kolom minimal:</strong> 3 kolom &rarr; <code>Bahan, Jumlah, Harga Satuan</code> (kolom ke-4 <code>Subtotal</code> opsional).</li>
-        <li><strong>Baris (Row):</strong> Bebas (min. 1 baris bahan). Mendukung file hasil tombol <strong>CSV</strong> dari web ini.</li>
-        <li><strong>Keamanan:</strong> Data aktif otomatis masuk ke <strong>Undo Snapshot</strong> sebelum ditimpa.</li>
+        <li><strong>Kolom minimal:</strong> 3 kolom &rarr; <code>Bahan, Jumlah, Harga Satuan</code> (kolom <code>Subtotal</code> opsional).</li>
+        <li><strong>Baris:</strong> Minimal 1 baris bahan. Mendukung file hasil tombol <strong>Ekspor CSV</strong> dari web ini.</li>
+        <li><strong>Keamanan:</strong> Data aktif otomatis masuk ke <strong>Batalkan 1&times;</strong> sebelum ditimpa.</li>
       </ul>
       <div class="modal-foot">
         <button id="csvModalOkBtn" type="button" class="btn btn-primary">Mengerti</button>
       </div>
     </div>
   </div>
+
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <span class="muted">HPP &amp; Margin UMKM</span>
+      <div class="footer-links">
+        <a class="footer-link" href="index.html">Beranda</a>
+        <a class="footer-link" href="https://github.com/danangkusuma/web-hpp" target="_blank" rel="noopener noreferrer">Source Code</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>
